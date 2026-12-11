@@ -1,0 +1,19 @@
+[package]
+name = "turtle-lsp-core"
+version = "0.1.0"
+edition = "2024"
+description = "Syntax-level Turtle LSP logic (diagnostics, completion, hover, symbols, definition); sync, transport-agnostic, wasm-safe"
+license = "MIT"
+keywords = ["semantic-web", "rdf", "turtle", "lsp", "language-server"]
+categories = ["compilers", "parsing"]
+homepage = "https://www.dolfin.fr"
+repository = "https://github.com/dolfin-team/turtle-lsp-core"
+readme = "README.md"
+
+[dependencies]
+turtle-index = { version = "0.1.0" }
+# `rdf-12`: triple terms (`rdf:reifies <<( s p o )>>`) in Agrafe's `rdf_version "1.2"` output.
+# Explicit: the wasm LSP (dolfin-lsp-wasm) is built on its own and gets no unification from retox/mekarui.
+oxttl = { version = "0.2", features = ["rdf-12"] }
+oxrdf = { version = "0.3", features = ["rdf-12"] }
+lsp-types = { version = "0.95" }
